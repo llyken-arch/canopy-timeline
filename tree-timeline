@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tree Timeline</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Georgia", serif;
+      background: #ffffff;
+    }
+
+    .container {
+      position: relative;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Tree image */
+    .tree {
+      width: 100%;
+      display: block;
+    }
+
+    /* Timeline dots */
+    .node {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 16px;
+      background: #6b8f71;
+      border: 3px solid white;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .node:hover {
+      background: #3f6f52;
+      transform: translateX(-50%) scale(1.15);
+    }
+
+    /* Info panel */
+    .info {
+      margin: 20px;
+      padding: 16px;
+      border-left: 4px solid #6b8f71;
+      background: #f7faf7;
+      display: none;
+    }
+
+    .info h3 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <!-- Replace src with where you host the tree image -->
+    <img src="tree.png" alt="Tree Timeline" class="tree">
+
+    <!-- Timeline Nodes -->
+    <div class="node" style="top: 72%;" data-month="August" data-text="Planting seeds, setting intentions, beginning the school year."></div>
+    <div class="node" style="top: 65%;" data-month="September" data-text="Roots take hold. Observing soil, routines, and early growth."></div>
+    <div class="node" style="top: 58%;" data-month="October" data-text="Leaves emerge. Exploration, curiosity, and hands-on learning."></div>
+    <div class="node" style="top: 50%;" data-month="November" data-text="Strengthening the trunk. Community, gratitude, and reflection."></div>
+    <div class="node" style="top: 43%;" data-month="December" data-text="Dormancy and rest. Quiet growth beneath the surface."></div>
+    <div class="node" style="top: 35%;" data-month="January" data-text="Pruning and intention-setting. New goals for the year."></div>
+    <div class="node" style="top: 28%;" data-month="February" data-text="Budding ideas. Pollinators, collaboration, and care."></div>
+    <div class="node" style="top: 20%;" data-month="March" data-text="Blooming confidence. Student voice and leadership."></div>
+    <div class="node" style="top: 13%;" data-month="April" data-text="Fruiting knowledge. Projects, harvests, and exhibitions."></div>
+    <div class="node" style="top: 6%;" data-month="May" data-text="Seeds released. Reflection, celebration, and transition."></div>
+  </div>
+
+  <div class="info" id="infoBox">
+    <h3 id="infoTitle"></h3>
+    <p id="infoText"></p>
+  </div>
+
+  <script>
+    const nodes = document.querySelectorAll(".node");
+    const infoBox = document.getElementById("infoBox");
+    const infoTitle = document.getElementById("infoTitle");
+    const infoText = document.getElementById("infoText");
+
+    nodes.forEach(node => {
+      node.addEventListener("click", () => {
+        infoTitle.textContent = node.dataset.month;
+        infoText.textContent = node.dataset.text;
+        infoBox.style.display = "block";
+        infoBox.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+  </script>
+
+</body>
+</html>
+
+
+      
